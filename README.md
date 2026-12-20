@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><img src="https://img.shields.io/badge/release-v1.1.0-D62828" alt="Release v1.1.0"></a>
+  <a href="../../releases/latest"><img src="https://img.shields.io/badge/release-v1.2.0-D62828" alt="Release v1.2.0"></a>
   <img src="https://img.shields.io/badge/QGIS-3.22%2B-589632?logo=qgis&logoColor=white" alt="QGIS 3.22 or later">
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python 3.10 or later">
   <img src="https://img.shields.io/badge/PyTorch-CPU-EE4C2C?logo=pytorch&logoColor=white" alt="PyTorch on the CPU">
@@ -62,7 +62,7 @@ established methods side by side. Everything runs inside QGIS, on your own compu
 You do this once.
 
 1. **Install QGIS** 3.22 or later from [qgis.org](https://qgis.org). It is free.
-2. **Download** `DamBreakNet_v1.1.0.zip` from the [latest release](../../releases/latest).
+2. **Download** `DamBreakNet_v1.2.0.zip` from the [latest release](../../releases/latest).
    Do not unzip it.
 3. **Install the plugin.** In QGIS, open **Plugins → Manage and Install Plugins → Install from
    ZIP**, choose the zip and click **Install Plugin**. A red DamBreakNet icon appears in the
@@ -148,18 +148,18 @@ tick the LNEC/ANA and HAND groups to compare.
 
 ## How accurate is it?
 
-DamBreakNet was trained on two-dimensional HydroPol2D simulations of 382 SNISB dams and tested on
-34 dams from river basins it never saw. On those test dams:
+DamBreakNet was trained on full-momentum two-dimensional HydroPol2D simulations of 382 SNISB dams
+and tested on 34 dams from river basins it never saw. On those test dams:
 
 | | DamBreakNet | LNEC/ANA | HAND | HydroHP (1D) |
 |---|---|---|---|---|
-| Flood extent, median critical success index (1 is perfect) | **0.69** | 0.58 | 0.42 | 0.68 |
-| Maximum depth, median error | **0.53 m** | 1.09 m | 0.98 m | 0.56 m |
-| People exposed, median error | **18%** | 58% | 40% | 23% |
-| Dams mapped, of 34 | **34** | 31 | 32 | 25 |
-| Median run time per dam | 12 s | 1 s | 3 s | 132 s |
+| Flood extent, median critical success index (1 is perfect) | **0.70** | 0.36 | 0.40 | 0.59 |
+| Maximum depth, median error | **0.53 m** | 1.06 m | 0.95 m | 0.61 m |
+| People exposed, median error | **22%** | 70% | 44% | 24% |
+| Dams mapped, of 34 | **34** | 31 | 32 | 27 |
+| Median run time per dam | 11 s | 1 s | 3 s | 122 s |
 
-The two-dimensional model took about 2 hours per dam. Each method was scored on the dams it
+The two-dimensional model took a median of 25 minutes per dam on 2 CPU cores. Each method was scored on the dams it
 could map. HydroHP is not in the plugin, because it needs a hydrodynamic run along
 cross-sections. Full results are in the paper (see [How to cite](#how-to-cite)).
 
@@ -171,8 +171,8 @@ cross-sections. Full results are in the paper (see [How to cite](#how-to-cite)).
 - DamBreakNet learned from 382 SNISB dams that were 1 to 63.2 m high and held 0.5 to 456 hm³.
   Outside that range its maps are extrapolations, and the panel says so.
 - Tailings dams are refused; they need a mudflow model.
-- These are rapid maps of the maximum flood for one breach scenario per dam, over the first
-  20 km below the dam. They do not give arrival times, and they do not replace a detailed
+- These are rapid maps of the maximum flood for one breach scenario per dam, over the 20 km
+  below the dam, or to the sea. They do not give arrival times, and they do not replace a detailed
   two-dimensional study.
 - The risk report counts people from a modelled layer (WorldPop 2020), so it indicates exposure
   rather than counting residents. The paper used the WorldPop 2025 file for Brazil, and the two

@@ -10,7 +10,7 @@ There are three steps.
 
 ## 0. Download
 
-From the latest release on this page, download `DamBreakNet_v1.1.0.zip`.
+From the latest release on this page, download `DamBreakNet_v1.2.0.zip`.
 
 ## 1. Install QGIS
 
@@ -20,7 +20,7 @@ on macOS; Windows and Linux are not tested yet.
 ## 2. Install the plugin
 
 1. In QGIS, open Plugins, then Manage and Install Plugins, then Install from ZIP.
-2. Choose `DamBreakNet_v1.1.0.zip` and click Install Plugin.
+2. Choose `DamBreakNet_v1.2.0.zip` and click Install Plugin.
 3. Click the red DamBreakNet icon in the toolbar. The panel opens on the right.
 
 ## 3. Set up the engine
